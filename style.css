@@ -111,12 +111,12 @@ body {
 
 .card h3 { margin-bottom: 8px; }
 .card p { margin-bottom: 14px; color: var(--lav); }
-.card a { color: var(--lav); text-decoration: none; font-weight: bold; }
-.card a:hover { text-decoration: underline; }
 
-/* ---------- WEBSITE IMAGES ---------- */
+/* ---------- WEBSITE CARDS (16:9 image, top of the site) ---------- */
+.card.project { cursor: pointer; }
+
 .thumb {
-  height: 170px;
+  aspect-ratio: 16 / 9;
   border-radius: 10px;
   margin-bottom: 16px;
   overflow: hidden;
@@ -130,7 +130,64 @@ body {
   display: block;
   transition: transform 0.5s;
 }
-.card:hover .thumb img { transform: scale(1.08); }
+.card:hover .thumb img { transform: scale(1.05); }
+
+.view-hint {
+  display: inline-block;
+  color: var(--lav);
+  font-weight: bold;
+}
+.card.project:hover .view-hint { text-decoration: underline; }
+
+.project-desc { display: none; }
+
+/* ---------- POPUP (full website + description) ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 10, 48, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal.open { display: flex; animation: fadeUp 0.3s ease; }
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  background: var(--bg-2);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--soft);
+}
+.modal-box.viewer {
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+.viewer-scroll { overflow-y: auto; }
+.viewer-scroll img { width: 100%; height: auto; display: block; }
+.viewer-info { padding: 24px; }
+.viewer-info h3 { margin-bottom: 10px; font-size: 1.3rem; }
+.viewer-info p { color: var(--lav); margin: 0; }
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
 
 /* ---------- SCROLL REVEAL ---------- */
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -148,55 +205,4 @@ footer { text-align: center; padding: 30px; color: var(--lav); border-top: 1px s
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
-}
-.preview-btn {
-  background: linear-gradient(90deg, var(--violet), var(--soft));
-  color: #fff;
-  border: none;
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-right: 12px;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.preview-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(119, 57, 214, 0.5); }
-
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(23, 10, 48, 0.85);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 20px;
-}
-.modal.open { display: flex; animation: fadeUp 0.3s ease; }
-
-.modal-box {
-  position: relative;
-  width: 100%;
-  max-width: 1000px;
-  height: 80vh;
-  background: var(--bg-2);
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--soft);
-}
-.modal-box iframe { width: 100%; height: 100%; border: 0; background: #fff; }
-
-.modal-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: var(--violet);
-  color: #fff;
-  font-size: 1rem;
-  cursor: pointer;
 }
