@@ -1,51 +1,108 @@
-.preview-btn {
-  background: linear-gradient(90deg, var(--violet), var(--soft));
-  color: #fff;
-  border: none;
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-right: 12px;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.preview-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(119, 57, 214, 0.5); }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oluwarotimi Samuel | Websites, Funnels & CRM Automation</title>
+  <meta name="description" content="Website builder and GoHighLevel specialist with 4 years of experience. I build websites, funnels, CRM automation and AI voice agents.">
+  <meta name="theme-color" content="#170A30">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(23, 10, 48, 0.85);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 20px;
-}
-.modal.open { display: flex; animation: fadeUp 0.3s ease; }
+  <header class="hero">
+    <h1>Oluwarotimi Samuel</h1>
+    <p>Website Builder • GoHighLevel Funnels • CRM &amp; Automation • AI Voice Agents</p>
+    <a class="btn" href="#contact">Work With Me</a>
+  </header>
 
-.modal-box {
-  position: relative;
-  width: 100%;
-  max-width: 1000px;
-  height: 80vh;
-  background: var(--bg-2);
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--soft);
-}
-.modal-box iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  <section class="projects reveal" id="about">
+    <h2>About Me</h2>
+    <p class="about-text">
+      I have 4 years of experience building websites, funnels and GoHighLevel CRM automation.
+      I help businesses get more leads, follow up automatically and save hours every week.
+    </p>
+  </section>
 
-.modal-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: var(--violet);
-  color: #fff;
-  font-size: 1rem;
-  cursor: pointer;
-}
+  <section class="projects reveal" id="services">
+    <h2>Services</h2>
+    <div class="grid">
+      <div class="card"><h3>Website Design</h3><p>Fast, mobile-friendly websites that turn visitors into clients.</p></div>
+      <div class="card"><h3>GoHighLevel Funnels</h3><p>High-converting funnels that capture leads and book appointments.</p></div>
+      <div class="card"><h3>CRM &amp; Automation</h3><p>Automated follow-ups and pipelines so no lead is missed.</p></div>
+      <div class="card"><h3>AI Voice Agents</h3><p>AI agents that answer calls and qualify leads.</p></div>
+    </div>
+  </section>
+
+  <section class="projects reveal" id="work">
+    <h2>My Work</h2>
+    <div class="grid">
+
+      <div class="card">
+        <div class="thumb"><img src="images/site1.jpg" alt="Screenshot of Website Name 1" loading="lazy" onerror="this.style.display='none'"></div>
+        <h3>Website Name 1</h3>
+        <p>What you built, who it was for, and the result.</p>
+        <button class="preview-btn" data-url="https://example1.com">Live Preview</button>
+        <a href="https://example1.com" target="_blank" rel="noopener">Open Website →</a>
+      </div>
+
+      <div class="card">
+        <div class="thumb"><img src="images/site2.jpg" alt="Screenshot of Website Name 2" loading="lazy" onerror="this.style.display='none'"></div>
+        <h3>Website Name 2</h3>
+        <p>What you built, who it was for, and the result.</p>
+        <button class="preview-btn" data-url="https://example2.com">Live Preview</button>
+        <a href="https://example2.com" target="_blank" rel="noopener">Open Website →</a>
+      </div>
+
+      <div class="card">
+        <div class="thumb"><img src="images/site3.jpg" alt="Screenshot of Website Name 3" loading="lazy" onerror="this.style.display='none'"></div>
+        <h3>Website Name 3</h3>
+        <p>What you built, who it was for, and the result.</p>
+        <button class="preview-btn" data-url="https://example3.com">Live Preview</button>
+        <a href="https://example3.com" target="_blank" rel="noopener">Open Website →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="projects reveal" id="contact">
+    <h2>Let's Work Together</h2>
+    <p class="about-text">Send me a message and I'll reply within 24 hours, Monday to Friday.</p>
+    <p class="center"><a class="btn" href="mailto:oluwarotimisamuel665@gmail.com">Email Me</a></p>
+  </section>
+
+  <footer>
+    <p>© 2026 Oluwarotimi Samuel</p>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <iframe id="modalFrame" src="" title="Website preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Fade sections in as you scroll
+    const items = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach(el => observer.observe(el));
+
+    // Live preview popup
+    const modal = document.getElementById('modal');
+    const frame = document.getElementById('modalFrame');
+    document.querySelectorAll('.preview-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        frame.src = btn.dataset.url;
+        modal.classList.add('open');
+      });
+    });
+    function closeModal() { modal.classList.remove('open'); frame.src = ''; }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  </script>
+
+</body>
+</html>
