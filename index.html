@@ -1,208 +1,133 @@
-:root {
-  --bg: #170A30;        /* Deep Midnight Purple: page background */
-  --bg-2: #2C1350;      /* Dark Purple: cards */
-  --violet: #7739D6;    /* Electric Violet: main accent */
-  --deep: #5D2EA1;      /* Royal Purple: hero gradient */
-  --soft: #9F69DB;      /* Soft Lavender: second accent */
-  --lav: #D39AEE;       /* Light Lavender: links and soft text */
-  --text: #EBE9F2;      /* White: main text */
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oluwarotimi Samuel | Websites, Funnels & CRM Automation</title>
+  <meta name="description" content="Website builder and GoHighLevel specialist with 4 years of experience. I build websites, funnels, CRM automation and AI voice agents.">
+  <meta name="theme-color" content="#170A30">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+  <header class="hero">
+    <h1>Oluwarotimi Samuel</h1>
+    <p>Website Builder • GoHighLevel Funnels • CRM &amp; Automation • AI Voice Agents</p>
+    <a class="btn" href="#contact">Work With Me</a>
+  </header>
 
-body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  overflow-x: hidden;
-}
+  <section class="projects reveal" id="about">
+    <h2>About Me</h2>
+    <p class="about-text">
+      I have 4 years of experience building websites, funnels and GoHighLevel CRM automation.
+      I help businesses get more leads, follow up automatically and save hours every week.
+    </p>
+  </section>
 
-/* ---------- HERO ---------- */
-.hero {
-  position: relative;
-  text-align: center;
-  padding: 120px 20px;
-  background: linear-gradient(135deg, var(--deep), var(--bg-2), var(--bg));
-  background-size: 300% 300%;
-  animation: gradientMove 10s ease infinite;
-  overflow: hidden;
-}
+  <section class="projects reveal" id="services">
+    <h2>Services</h2>
+    <div class="grid">
+      <div class="card"><h3>Website Design</h3><p>Fast, mobile-friendly websites that turn visitors into clients.</p></div>
+      <div class="card"><h3>GoHighLevel Funnels</h3><p>High-converting funnels that capture leads and book appointments.</p></div>
+      <div class="card"><h3>CRM &amp; Automation</h3><p>Automated follow-ups and pipelines so no lead is missed.</p></div>
+      <div class="card"><h3>AI Voice Agents</h3><p>AI agents that answer calls and qualify leads.</p></div>
+    </div>
+  </section>
 
-.hero::before, .hero::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.45;
-  animation: float 8s ease-in-out infinite;
-}
-.hero::before { width: 260px; height: 260px; background: var(--violet); top: -60px; left: -60px; }
-.hero::after  { width: 300px; height: 300px; background: var(--soft); bottom: -90px; right: -70px; animation-delay: -4s; }
+  <section class="projects reveal" id="work">
+    <h2>My Work</h2>
+    <p class="about-text">Click any website to see the full page.</p>
+    <div class="grid">
 
-.hero > * { position: relative; z-index: 1; }
+      <div class="card project" tabindex="0" role="button">
+        <div class="thumb"><img src="images/site1.png.png" alt="Screenshot of the Aranoz furniture and home decor online store" loading="lazy" onerror="this.style.display='none'"></div>
+        <h3>Aranoz | Stylish Furniture &amp; Home Decor Online Store</h3>
+        <span class="view-hint">View full website →</span>
+        <div class="project-desc">A bright, modern furniture e-commerce website with a striking hero slider, featured categories, and product grids for chairs, sofas, and decor. It includes a weekly sale countdown timer, a best sellers section, a newsletter signup, and brand logos. Its clean layout and bold call-to-action buttons make browsing and buying easy on any device.</div>
+      </div>
 
-.hero h1 {
-  font-size: 2.8rem;
-  margin-bottom: 12px;
-  background: linear-gradient(90deg, var(--text), var(--lav), var(--soft));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: fadeUp 0.9s ease both;
-}
-.hero p { color: var(--lav); margin-bottom: 28px; animation: fadeUp 0.9s ease 0.2s both; }
-.hero .btn { animation: fadeUp 0.9s ease 0.4s both, pulse 2.5s ease-in-out 1.5s infinite; }
+      <div class="card project" tabindex="0" role="button">
+        <div class="thumb"><img src="images/site2.png.png" alt="Screenshot of the Karma sneakers and fashion online store" loading="lazy" onerror="this.style.display='none'"></div>
+        <h3>Karma | Sneakers &amp; Fashion Online Store</h3>
+        <span class="view-hint">View full website →</span>
+        <div class="project-desc">A high-energy e-commerce website for a footwear and fashion brand. It has a bold orange hero banner, product grids with quick-action icons, a "hot deal" countdown, and a Deals of the Week section. It also includes a Black Friday promo banner, trust features (free delivery, easy returns, 24/7 support, secure payment), an Instagram feed, and a newsletter signup. It is built to drive sales and keep shoppers engaged.</div>
+      </div>
 
-/* ---------- BUTTON ---------- */
-.btn {
-  display: inline-block;
-  background: linear-gradient(90deg, var(--violet), var(--soft));
-  color: #fff;
-  padding: 13px 30px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 30px rgba(119, 57, 214, 0.55); }
+      <div class="card project" tabindex="0" role="button">
+        <div class="thumb"><img src="images/site3.png.png" alt="Screenshot of the Pillow-Mart home comfort online store" loading="lazy" onerror="this.style.display='none'"></div>
+        <h3>Pillow-Mart | Modern Home Comfort E-Commerce Website</h3>
+        <span class="view-hint">View full website →</span>
+        <div class="project-desc">A clean, elegant online store for pillows, cushions, and throws. It has a soft purple theme, a bold hero banner, featured product sections, a trending items grid, customer testimonials, and a newsletter signup. Trust badges for secure payment, free delivery, and gift options help turn visitors into buyers. It is fully responsive and easy to manage.</div>
+      </div>
 
-/* ---------- SECTIONS ---------- */
-.projects { padding: 70px 20px; max-width: 1000px; margin: auto; }
+    </div>
+  </section>
 
-.projects h2 {
-  text-align: center;
-  margin-bottom: 14px;
-  font-size: 2rem;
-}
-.projects h2::after {
-  content: "";
-  display: block;
-  width: 60px;
-  height: 4px;
-  margin: 10px auto 30px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--violet), var(--lav));
-}
+  <section class="projects reveal" id="contact">
+    <h2>Let's Work Together</h2>
+    <p class="about-text">Send me a message and I'll reply within 24 hours, Monday to Friday.</p>
+    <p class="center"><a class="btn" href="mailto:oluwarotimisamuel305@gmail.com?subject=Website%20Enquiry">Email Me</a></p>
+  </section>
 
-.about-text { max-width: 700px; margin: 0 auto 20px; text-align: center; color: var(--lav); }
-.center { text-align: center; }
+  <footer>
+    <p>© 2026 Oluwarotimi Samuel</p>
+  </footer>
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-}
+  <!-- Popup: full website + description -->
+  <div class="modal" id="modal">
+    <div class="modal-box viewer">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="viewer-scroll">
+        <img id="viewerImg" src="" alt="">
+        <div class="viewer-info">
+          <h3 id="viewerTitle"></h3>
+          <p id="viewerDesc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-/* ---------- CARDS ---------- */
-.card {
-  background: var(--bg-2);
-  padding: 22px;
-  border-radius: 16px;
-  border: 1px solid rgba(159, 105, 219, 0.25);
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
-.card:hover {
-  transform: translateY(-8px);
-  border-color: var(--soft);
-  box-shadow: 0 15px 40px rgba(119, 57, 214, 0.35);
-}
+  <script>
+    // Fade sections in as you scroll
+    const items = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach(el => observer.observe(el));
 
-.card h3 { margin-bottom: 8px; }
-.card p { margin-bottom: 14px; color: var(--lav); }
+    // Project popup
+    const modal = document.getElementById('modal');
+    const viewerImg = document.getElementById('viewerImg');
+    const viewerTitle = document.getElementById('viewerTitle');
+    const viewerDesc = document.getElementById('viewerDesc');
+    const scrollBox = document.querySelector('.viewer-scroll');
 
-/* ---------- WEBSITE CARDS (16:9 image, top of the site) ---------- */
-.card.project { cursor: pointer; }
+    function openProject(card) {
+      const img = card.querySelector('.thumb img');
+      viewerImg.src = img ? img.getAttribute('src') : '';
+      viewerImg.alt = img ? img.getAttribute('alt') : '';
+      viewerImg.style.display = img ? 'block' : 'none';
+      viewerTitle.textContent = card.querySelector('h3').textContent;
+      viewerDesc.textContent = card.querySelector('.project-desc').textContent;
+      scrollBox.scrollTop = 0;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
 
-.thumb {
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--deep), var(--soft));
-}
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-  transition: transform 0.5s;
-}
-.card:hover .thumb img { transform: scale(1.05); }
+    document.querySelectorAll('.project').forEach(card => {
+      card.addEventListener('click', () => openProject(card));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(card); }
+      });
+    });
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
 
-.view-hint {
-  display: inline-block;
-  color: var(--lav);
-  font-weight: bold;
-}
-.card.project:hover .view-hint { text-decoration: underline; }
-
-.project-desc { display: none; }
-
-/* ---------- POPUP (full website + description) ---------- */
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(23, 10, 48, 0.88);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 20px;
-}
-.modal.open { display: flex; animation: fadeUp 0.3s ease; }
-
-.modal-box {
-  position: relative;
-  width: 100%;
-  max-width: 1000px;
-  background: var(--bg-2);
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--soft);
-}
-.modal-box.viewer {
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-}
-.viewer-scroll { overflow-y: auto; }
-.viewer-scroll img { width: 100%; height: auto; display: block; }
-.viewer-info { padding: 24px; }
-.viewer-info h3 { margin-bottom: 10px; font-size: 1.3rem; }
-.viewer-info p { color: var(--lav); margin: 0; }
-
-.modal-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: var(--violet);
-  color: #fff;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-/* ---------- SCROLL REVEAL ---------- */
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.show { opacity: 1; transform: none; }
-
-footer { text-align: center; padding: 30px; color: var(--lav); border-top: 1px solid rgba(159, 105, 219, 0.25); }
-
-/* ---------- KEYFRAMES ---------- */
-@keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(30px); } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(159, 105, 219, 0.55); } 50% { box-shadow: 0 0 0 14px rgba(159, 105, 219, 0); } }
-
-/* Respect people who turn animations off */
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
-}
+</body>
+</html>
