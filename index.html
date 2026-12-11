@@ -36,24 +36,28 @@
 
   <section class="projects reveal" id="work">
     <h2>My Work</h2>
+    <p class="about-text">Click any website to see the full page.</p>
     <div class="grid">
 
-      <div class="card">
+      <div class="card project" tabindex="0" role="button">
         <div class="thumb"><img src="images/site1.png.png" alt="Screenshot of the Aranoz furniture and home decor online store" loading="lazy" onerror="this.style.display='none'"></div>
         <h3>Aranoz | Stylish Furniture &amp; Home Decor Online Store</h3>
-        <p>A bright, modern furniture e-commerce website with a striking hero slider, featured categories, and product grids for chairs, sofas, and decor. It includes a weekly sale countdown timer, a best sellers section, a newsletter signup, and brand logos. Its clean layout and bold call-to-action buttons make browsing and buying easy on any device.</p>
+        <span class="view-hint">View full website →</span>
+        <div class="project-desc">A bright, modern furniture e-commerce website with a striking hero slider, featured categories, and product grids for chairs, sofas, and decor. It includes a weekly sale countdown timer, a best sellers section, a newsletter signup, and brand logos. Its clean layout and bold call-to-action buttons make browsing and buying easy on any device.</div>
       </div>
 
-      <div class="card">
+      <div class="card project" tabindex="0" role="button">
         <div class="thumb"><img src="images/site2.png.png" alt="Screenshot of the Karma sneakers and fashion online store" loading="lazy" onerror="this.style.display='none'"></div>
         <h3>Karma | Sneakers &amp; Fashion Online Store</h3>
-        <p>A high-energy e-commerce website for a footwear and fashion brand. It has a bold orange hero banner, product grids with quick-action icons, a "hot deal" countdown, and a Deals of the Week section. It also includes a Black Friday promo banner, trust features (free delivery, easy returns, 24/7 support, secure payment), an Instagram feed, and a newsletter signup. It is built to drive sales and keep shoppers engaged.</p>
+        <span class="view-hint">View full website →</span>
+        <div class="project-desc">A high-energy e-commerce website for a footwear and fashion brand. It has a bold orange hero banner, product grids with quick-action icons, a "hot deal" countdown, and a Deals of the Week section. It also includes a Black Friday promo banner, trust features (free delivery, easy returns, 24/7 support, secure payment), an Instagram feed, and a newsletter signup. It is built to drive sales and keep shoppers engaged.</div>
       </div>
 
-      <div class="card">
+      <div class="card project" tabindex="0" role="button">
         <div class="thumb"><img src="images/site3.png.png" alt="Screenshot of the Pillow-Mart home comfort online store" loading="lazy" onerror="this.style.display='none'"></div>
         <h3>Pillow-Mart | Modern Home Comfort E-Commerce Website</h3>
-        <p>A clean, elegant online store for pillows, cushions, and throws. It has a soft purple theme, a bold hero banner, featured product sections, a trending items grid, customer testimonials, and a newsletter signup. Trust badges for secure payment, free delivery, and gift options help turn visitors into buyers. It is fully responsive and easy to manage.</p>
+        <span class="view-hint">View full website →</span>
+        <div class="project-desc">A clean, elegant online store for pillows, cushions, and throws. It has a soft purple theme, a bold hero banner, featured product sections, a trending items grid, customer testimonials, and a newsletter signup. Trust badges for secure payment, free delivery, and gift options help turn visitors into buyers. It is fully responsive and easy to manage.</div>
       </div>
 
     </div>
@@ -69,10 +73,17 @@
     <p>© 2026 Oluwarotimi Samuel</p>
   </footer>
 
+  <!-- Popup: full website + description -->
   <div class="modal" id="modal">
-    <div class="modal-box">
-      <button class="modal-close" id="modalClose">✕</button>
-      <iframe id="modalFrame" src="" title="Website preview"></iframe>
+    <div class="modal-box viewer">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="viewer-scroll">
+        <img id="viewerImg" src="" alt="">
+        <div class="viewer-info">
+          <h3 id="viewerTitle"></h3>
+          <p id="viewerDesc"></p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -84,18 +95,38 @@
     }, { threshold: 0.15 });
     items.forEach(el => observer.observe(el));
 
-    // Live preview popup (used by cards that have a Live Preview button)
+    // Project popup
     const modal = document.getElementById('modal');
-    const frame = document.getElementById('modalFrame');
-    document.querySelectorAll('.preview-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        frame.src = btn.dataset.url;
-        modal.classList.add('open');
+    const viewerImg = document.getElementById('viewerImg');
+    const viewerTitle = document.getElementById('viewerTitle');
+    const viewerDesc = document.getElementById('viewerDesc');
+    const scrollBox = document.querySelector('.viewer-scroll');
+
+    function openProject(card) {
+      const img = card.querySelector('.thumb img');
+      viewerImg.src = img ? img.getAttribute('src') : '';
+      viewerImg.alt = img ? img.getAttribute('alt') : '';
+      viewerImg.style.display = img ? 'block' : 'none';
+      viewerTitle.textContent = card.querySelector('h3').textContent;
+      viewerDesc.textContent = card.querySelector('.project-desc').textContent;
+      scrollBox.scrollTop = 0;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.project').forEach(card => {
+      card.addEventListener('click', () => openProject(card));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(card); }
       });
     });
-    function closeModal() { modal.classList.remove('open'); frame.src = ''; }
     document.getElementById('modalClose').addEventListener('click', closeModal);
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
   </script>
 
 </body>
