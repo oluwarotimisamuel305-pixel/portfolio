@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oluwarotimi Samuel | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Oluwarotimi Samuel</h1>
+    <p>Website Builder • GoHighLevel Funnels • CRM &amp; Automation • AI Voice Agents</p>
+    <a class="btn" href="mailto:oluwarotimisamuel665@gmail.com">Contact Me</a>
+  </header>
+
+  <section class="projects">
+    <h2>My Work</h2>
+    <div class="grid">
+
+      <div class="card">
+        <h3>Website Name 1</h3>
+        <p>Short description of the website and what you built for the client.</p>
+        <a href="https://example1.com" target="_blank">View Website →</a>
+      </div>
+
+      <div class="card">
+        <h3>Website Name 2</h3>
+        <p>Short description of the website and what you built for the client.</p>
+        <a href="https://example2.com" target="_blank">View Website →</a>
+      </div>
+
+      <div class="card">
+        <h3>Website Name 3</h3>
+        <p>Short description of the website and what you built for the client.</p>
+        <a href="https://example3.com" target="_blank">View Website →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Oluwarotimi Samuel</p>
+  </footer>
+
+</body>
+</html>
